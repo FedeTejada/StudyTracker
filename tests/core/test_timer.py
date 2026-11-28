@@ -1,4 +1,5 @@
 import pytest
+
 from studytracker.core.timer import Timer
 from studytracker.core.timer_state import TimerState
 
@@ -22,6 +23,7 @@ def test_timer_rejects_invalid_duration(duration):
 def test_timer_rejects_non_numeric_duration(duration):
     with pytest.raises(TypeError):
         Timer(duration=duration)
+
 
 def test_timer_start():
     timer = Timer(duration=1500, clock=lambda: 1000.0)
@@ -47,6 +49,7 @@ def test_timer_cannot_start_from_finished():
 
     with pytest.raises(RuntimeError):
         timer.start()
+
 
 class FakeClock:
     def __init__(self, initial_time=1000.0):
@@ -115,6 +118,7 @@ def test_tick_does_nothing_when_timer_is_not_running():
     assert timer.state == TimerState.IDLE
     assert timer.remaining == 1500
 
+
 def test_timer_pause():
     clock = FakeClock()
     timer = Timer(duration=1500, clock=clock)
@@ -170,6 +174,7 @@ def test_timer_remaining_does_not_change_while_paused():
 
     assert timer.remaining == 1200
 
+
 def test_timer_finishes_instead_of_pausing_when_deadline_expires():
     clock = FakeClock()
     timer = Timer(duration=10, clock=clock)
@@ -183,6 +188,7 @@ def test_timer_finishes_instead_of_pausing_when_deadline_expires():
     assert timer.remaining == 0
     assert timer._deadline is None
 
+
 def test_timer_finishes_when_pause_is_called_after_deadline():
     clock = FakeClock()
     timer = Timer(duration=10, clock=clock)
@@ -194,6 +200,7 @@ def test_timer_finishes_when_pause_is_called_after_deadline():
 
     assert timer.state == TimerState.FINISHED
     assert timer.remaining == 0
+
 
 def test_timer_reset_from_running():
     clock = FakeClock()
@@ -245,6 +252,7 @@ def test_timer_reset_multiple_times():
     assert timer.state == TimerState.IDLE
     assert timer.remaining == 1500
     assert timer._deadline is None
+
 
 def test_tick_does_nothing_when_timer_is_paused():
     clock = FakeClock()
