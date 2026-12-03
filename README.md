@@ -1,92 +1,118 @@
-# StucyTracker
+# StudyTracker
 
-**A lightweight desktop Pomodoro timer designed for students.**
+**A desktop Pomodoro timer designed to help students build consistent study habits and track their academic progress.**
 
-StucyTracker is an open-source desktop application built with Python to help students organize, track, and measure their study sessions using the Pomodoro Technique.
+StudyTracker is a Python desktop application currently under development. Its goal is to provide a focused study environment, customizable Pomodoro sessions, and a way to keep track of study time without relying on distracting websites or applications.
 
-The goal is to provide a simple, customizable, and lightweight tool that runs locally on your computer, allowing users to focus on studying without unnecessary distractions.
+The project is being developed with a modular architecture, keeping the timer engine, configuration management, graphical interface, and external integrations as separate responsibilities.
 
-## Features
+## Current Status
 
-### Planned Features
+The project is in its early development stage. The following components have been implemented:
 
-- [ ] Customizable Pomodoro and break durations.
-- [ ] Study session management.
-- [ ] Subject and exam selection.
-- [ ] System tray integration.
-- [ ] Floating timer widget.
-- [ ] Automatic study session tracking.
-- [ ] Excel integration for recording study sessions.
-- [ ] Productivity statistics.
+- **Timer engine**
+  - Start, pause, resume, and reset operations.
+  - Explicit state management (`IDLE`, `RUNNING`, `PAUSED`, `FINISHED`).
+  - Accurate time tracking using Python's monotonic clock.
+  - Input validation and well-defined state transitions.
+- **Configuration management**
+  - Configurable study and break durations.
+  - Settings persistence in a local JSON file.
+  - Platform-specific configuration directory management.
+- **Automated testing**
+  - Unit tests for timer behavior and configuration management.
+  - Deterministic timer tests using a fake clock.
 
 ## Tech Stack
 
-- **Python** – Main programming language.
-- **Tkinter** – Desktop graphical interface.
-- **uv** – Python project and dependency management.
-- **openpyxl** – Excel file integration.
-- **pystray** – System tray integration.
-- **Pillow** – Image processing and application icons.
-- **pytest** – Automated testing.
+| Technology | Purpose |
+|---|---|
+| Python 3.13+ | Main programming language |
+| Tkinter | Planned desktop graphical interface |
+| uv | Project and dependency management |
+| pytest | Automated testing |
+| Ruff | Code quality and linting |
+| platformdirs | Cross-platform configuration paths |
 
-## Project Structure
+## Architecture
+
+The project follows a modular structure that separates core application logic from configuration, user interface, and integrations.
 
 ```text
-stucy-tracker/
-├── src/
-│   └── stucy_tracker/
-│       ├── core/
-│       ├── gui/
-│       ├── integrations/
-│       └── config/
-├── tests/
-├── assets/
-├── pyproject.toml
-├── uv.lock
-├── .gitignore
-└── README.md
+src/
+└── studytracker/
+    ├── config/
+    │   ├── settings.py
+    │   └── settings_manager.py
+    ├── core/
+    │   ├── timer.py
+    │   ├── timer_state.py
+    │   └── session.py
+    ├── gui/
+    ├── integrations/
+    └── main.py
+
+tests/
+├── config/
+└── core/
 ```
 
-## Installation
+The `core` package contains the application's main domain logic, while `config` is responsible for managing and persisting user settings. The `gui` and `integrations` packages are intended to contain the presentation layer and external service integrations.
 
-*Installation instructions will be added as the project develops.*
+## Getting Started
 
-## Development
+### Prerequisites
 
-This project uses [uv](https://docs.astral.sh/uv/) for dependency and environment management.
+- Python 3.13 or later
+- [uv](https://docs.astral.sh/uv/)
+
+### Development Setup
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/stucy-tracker.git
-cd stucy-tracker
+git clone https://github.com/FedeTejada/StudyTracker.git
+cd StudyTracker
 ```
 
-Install project dependencies:
+Install dependencies:
 
 ```bash
 uv sync
 ```
 
-Run the application:
+Run the test suite:
 
 ```bash
-uv run python -m stucy_tracker.main
+uv run pytest
 ```
+
+Run the linter:
+
+```bash
+uv run ruff check .
+```
+
+> The desktop application interface is not implemented yet, so the current repository is intended for development and testing of its underlying components.
 
 ## Roadmap
 
-- **v0.1 – Core:** Timer engine, session management and configuration.
-- **v0.2 – Desktop UI:** Main window, floating widget and system tray.
-- **v0.3 – Academic Tracking:** Subjects, exams and Excel integration.
-- **v1.0 – First Release:** Testing, documentation and distribution.
+- [x] Implement the timer engine.
+- [x] Add timer state management.
+- [x] Implement user configuration management.
+- [x] Persist settings locally.
+- [ ] Build the desktop graphical interface.
+- [ ] Implement Pomodoro session orchestration.
+- [ ] Integrate study subjects and academic tracking.
+- [ ] Add automatic study-session recording.
+- [ ] Implement external storage integrations.
+- [ ] Add productivity statistics.
+- [ ] Prepare an initial application release.
 
-## Contributing
+## Development Approach
 
-Contributions, suggestions and bug reports are welcome.
+Development is organized around small, focused tasks using GitHub Issues and feature branches. Each component is implemented with an emphasis on separation of concerns, validation, and automated testing.
 
-Feel free to open an issue to discuss improvements or report problems.
+---
 
-## License
-
-License to be determined.
+**StudyTracker is a work in progress.** The goal is to build a practical study tool while exploring software design, modular architecture, and testing practices in Python.
