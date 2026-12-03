@@ -1,7 +1,7 @@
 [project]
 name = "studytracker"
 version = "0.1.0"
-description = "Add your description here"
+description = "A desktop Pomodoro timer for students with study session tracking and academic progress management."
 readme = "README.md"
 authors = [
     { name = "Fede", email = "tejafede@gmail.com" }
@@ -26,4 +26,3 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E","F","I","UP"]
-
