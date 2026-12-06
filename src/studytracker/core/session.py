@@ -23,9 +23,8 @@ class Session:
         if self.finished_at < self.started_at:
             raise ValueError("finished_at cannot be earlier than started_at")
 
-        if (
-                isinstance(self.duration_seconds, bool)
-                or not isinstance(self.duration_seconds, int)
+        if isinstance(self.duration_seconds, bool) or not isinstance(
+            self.duration_seconds, int
         ):
             raise TypeError("duration_seconds must be an integer")
 
