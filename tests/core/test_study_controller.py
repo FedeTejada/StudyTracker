@@ -37,6 +37,7 @@ class FakeDateTimeClock:
     def advance(self, seconds: int) -> None:
         self.current_time += timedelta(seconds=seconds)
 
+
 class FailingOnceSessionRepository(FakeSessionRepository):
     def __init__(self) -> None:
         super().__init__()
@@ -48,6 +49,7 @@ class FailingOnceSessionRepository(FakeSessionRepository):
             raise OSError("Storage unavailable")
 
         super().save(session)
+
 
 def test_failed_save_preserves_pending_session(
     controller: StudyController,
@@ -65,6 +67,7 @@ def test_failed_save_preserves_pending_session(
     assert controller._pending_session is not None
     assert repository.sessions == []
 
+
 def test_cannot_start_while_session_is_pending(
     controller: StudyController,
     fake_clock: FakeClock,
@@ -80,6 +83,7 @@ def test_cannot_start_while_session_is_pending(
 
     with pytest.raises(RuntimeError):
         controller.start()
+
 
 @pytest.fixture
 def fake_clock() -> FakeClock:
@@ -109,6 +113,7 @@ def controller(
         session_repository=repository,
         clock=fake_datetime_clock,
     )
+
 
 def test_start_study(controller: StudyController) -> None:
     controller.start(
@@ -212,3 +217,25 @@ def test_interrupted_study_is_not_saved(
     controller.reset()
 
     assert repository.sessions == []
+
+
+def test_pause_completes_session_when_timer_has_expired(
+    controller,
+    fake_clock,
+    fake_datetime_clock,
+    repository,
+):
+    controller.start(subject="Matemática Discreta")
+
+    fake_clock.advance(controller.timer.duration)
+    fake_datetime_clock.advance(controller.timer.duration)
+
+    controller.pause()
+
+    assert controller.state == TimerState.FINISHED
+    assert len(repository.sessions) == 1
+
+    session = repository.sessions[0]
+
+    assert session.subject == "Matemática Discreta"
+    assert session.duration_seconds == controller.timer.duration

@@ -4,5 +4,4 @@ from studytracker.core.session import Session
 
 
 class SessionRepository(Protocol):
-    def save(self,session : Session) -> None:
-        ...
+    def save(self, session: Session) -> None: ...

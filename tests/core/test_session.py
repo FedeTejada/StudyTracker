@@ -1,4 +1,3 @@
-
 from datetime import datetime, timedelta
 
 import pytest
@@ -92,8 +91,8 @@ def test_dates_must_be_datetime(
 def test_finished_at_cannot_be_before_started_at(
     valid_session_data: dict,
 ) -> None:
-    valid_session_data["finished_at"] = (
-        valid_session_data["started_at"] - timedelta(minutes=1)
+    valid_session_data["finished_at"] = valid_session_data["started_at"] - timedelta(
+        minutes=1
     )
 
     with pytest.raises(ValueError):
